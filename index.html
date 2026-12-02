@@ -347,7 +347,7 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
     <label class="lbl">Enlace único del catálogo</label>
     <div class="cupon-row"><input type="text" id="catalogoLink" readonly style="flex:1;min-width:220px"/><button type="button" class="btn btn-v" id="btnCopiarCatalogo">Copiar enlace</button><button type="button" class="btn btn-a" id="btnAbrirCatalogo">Abrir catálogo</button></div>
     <div class="box" style="margin-top:12px"><strong>¿Cómo se actualiza solo?</strong><span class="muted">El enlace lee siempre <code>productos.json</code> del sitio (sin caché). Cuando agregues una prenda nueva: 1) agrégala en Productos, 2) pulsa <strong>Descargar productos.json actualizado</strong>, 3) reemplaza ese archivo en tu repositorio / hosting (y sube su foto a <code>uploads/</code> con el mismo nombre). Desde ese momento, cualquiera que abra el mismo enlace verá la prenda nueva. No hay que generar un enlace nuevo.</span><br/><button type="button" class="btn btn-v btn-block" id="btnDescargarProductosJson" style="margin-top:8px">Descargar productos.json actualizado</button><div class="muted" id="catalogoPubMsg" style="margin-top:6px"></div></div>
-    <div class="box"><strong>IMPORTANTE: Sube este index.html nuevo a GitHub</strong><span class="muted">El sitio en vivo todavía es el viejo, que solo busca <code>.png</code>. Tus fotos subidas son <code>.jpg</code>, por eso salen rotas. Este index nuevo sí busca <code>.jpg</code> y carga las fotos con <code>loading="lazy"</code> para no pegarle 1300 peticiones de golpe a GitHub Pages y que no te salga “Rate limit exceeded”.</span>
+    <div class="box"><strong>Ya quedó la corrección del catálogo</strong><span class="muted">El catálogo usaba <code>productImageSrc</code>, que solo buscaba <code>.png</code>. Por eso la foto sola sí se veía (.jpg) pero el catálogo no. Este index ya busca <code>.jpg</code> en todo el catálogo, no solo en la vista previa.</span>
       <label class="lbl">URL base de fotos (opcional, déjala vacía)</label><input type="text" id="fotoBaseInput" placeholder="Vacío = uploads/ de GitHub"/>
       <div class="cupon-row"><button type="button" class="btn btn-v" id="btnGuardarFotoBase">Guardar URL base</button><button type="button" class="btn btn-a" id="btnCargarCarpeta">1) Cargar mi carpeta uploads</button><button type="button" class="btn btn-v" id="btnGuardarTodas">2) Guardar TODAS comprimidas en carpeta nueva (sin ZIP)</button><button type="button" class="btn btn-x" id="btnVerificarFotos">Verificar 5 fotos</button></div>
       <div class="muted" id="fotoBaseMsg" style="margin-top:6px"></div><div class="muted" id="fotosCheckMsg" style="margin-top:6px"></div><div class="muted" id="fotosProgreso" style="margin-top:6px"></div></div>
@@ -583,7 +583,11 @@ function productImageSrc(p){
   // Fallback: carpeta uploads/ en el mismo sitio (GitHub Pages)
   if(p&&p.imagenes&&p.imagenes.length){
     const n=baseName(p.imagenes[0].archivo);
-    if(n)return new URL('uploads/'+n, window.location.href).href;
+    if(n){
+      // Las fotos subidas son .jpg comprimidas aunque en productos.json digan .png
+      const jpg=n.replace(/\.(png|webp|gif|bmp|jpeg)$/i,'.jpg');
+      return new URL('uploads/'+jpg, window.location.href).href;
+    }
   }
   return null;
 }
@@ -595,7 +599,7 @@ function allProductImageSrcs(p){
     if(!n)continue;
     const found=resolveBlob(n);
     if(found)out.push(urlFor(found.name,found.blob));
-    else out.push(new URL('uploads/'+n, window.location.href).href);
+    else out.push(new URL('uploads/'+n.replace(/\.(png|webp|gif|bmp|jpeg)$/i,'.jpg'), window.location.href).href);
   }
   return out;
 }
@@ -2890,27 +2894,7 @@ on('btnLoadImages','click',()=>loadImagesFromInput());
 
 function catalogoPublicUrl(){try{const u=new URL(location.href);u.search='?vista=catalogo';u.hash='';return u.href}catch(_){return location.pathname+'?vista=catalogo'}}
 function actualizarCatalogoLink(){const u=catalogoPublicUrl();if($('catalogoLink'))$('catalogoLink').value=u}
-function renderCatalogoPreview(){const box=$('catalogoPreview');if(!box)return;box.innerHTML='';const list=productosCatalogoCompleto().slice(0,12);if(!list.length){box.innerHTML='<div class="empty">Sin productos todavía.</div>';return}const g=document.createElement('div');g.className='grid';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="pic">${pubImgHtml(p)}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}</div><div class="pr">${money(p.precio)}</div></div>`;g.appendChild(c)});box.appendChild(g)}
-function pubImgCandidates(p){
-  const out=[]; const push=u=>{if(u&&!out.includes(u))out.push(u)};
-  const found=blobOfProduct(p); if(found){const u=urlFor(found.name,found.blob); if(u)push(u)}
-  if(p&&p.imagenes&&p.imagenes.length){
-    const raw=String(p.imagenes[0].archivo||''); const n=baseName(raw);
-    const nombres=[n, n.replace(/\.(png|webp|gif|bmp)$/i,'.jpg')].filter((x,i,a)=>x&&a.indexOf(x)===i);
-    nombres.forEach(nm=>{
-      if(fotoBase)push(fotoBase+'/'+encodeURIComponent(nm));
-      if(raw&&raw.includes('/'))push(new URL(raw,location.href).href);
-      ['uploads/','images/','img/','fotos/','./'].forEach(dir=>{try{push(new URL(dir+encodeURIComponent(nm),location.href).href)}catch(_){}});
-    });
-  }
-  return out;
-}
-function pubImgHtml(p){
-  const cands=pubImgCandidates(p);
-  if(!cands.length)return '<div class="pub-pic-fallback">'+esc(p.nombre||'Sin foto')+'</div>';
-  const first=cands.shift();
-  return `<img loading="lazy" decoding="async" src="${first}" alt="${esc(p.nombre||'Sin foto')}" data-cands='${JSON.stringify(cands).replace(/'/g,"&#39;")}' onerror="this.onerror=null;var c=[];try{c=JSON.parse(this.dataset.cands||'[]')}catch(_){} if(c.length){this.dataset.cands=JSON.stringify(c.slice(1));this.src=c[0]}else{this.outerHTML='<div class=\'pub-pic-fallback\'>'+this.alt+'</div>'}">`;
-}
+function renderCatalogoPreview(){const box=$('catalogoPreview');if(!box)return;box.innerHTML='';const list=productosCatalogoCompleto().slice(0,12);if(!list.length){box.innerHTML='<div class="empty">Sin productos todavía.</div>';return}const g=document.createElement('div');g.className='grid';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="pic">${src?`<img loading="lazy" decoding="async" src="${src}" alt="" onerror="this.onerror=null;var s=this.src;if(s.endsWith('.jpg')){this.src=s.slice(0,-4)+'.png'}else{this.style.display='none'}">`:'Sin foto'}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}</div><div class="pr">${money(p.precio)}</div></div>`;g.appendChild(c)});box.appendChild(g)}
 async function comprimirImagen(blob,maxW){
   try{
     const bmp=await createImageBitmap(blob);
@@ -2938,17 +2922,17 @@ async function guardarTodasComprimidas(){
   else{const vistos=new Set(); for(const [k,v] of blobs){const n=baseName(k); if(n&&!vistos.has(n.toLowerCase())){vistos.add(n.toLowerCase()); archivos.push({name:n,blob:v})}}}
   if(!archivos.length){alert('No hay fotos para comprimir.');return}
   if(!confirm('Se van a comprimir '+archivos.length+' fotos. ¿Continuar?'))return;
-  let hechas=0, errores=0;
+  let hechas=0;
   for(const a of archivos){
     try{
       const file=a.handle?await a.handle.getFile():a.blob;
-      if(!(file instanceof Blob))throw new Error('Archivo no válido');
+      if(!(file instanceof Blob))throw new Error('x');
       const comp=await comprimirImagen(file,1000);
       const nombre=a.name.replace(/\.(png|webp|gif|bmp|jpeg)$/i,'.jpg');
       const fh=await destino.getFileHandle(nombre,{create:true});
       const w=await fh.createWritable(); await w.write(comp); await w.close();
       hechas++;
-    }catch(e){errores++}
+    }catch(e){}
     if(hechas%50===0)await new Promise(r=>setTimeout(r,0));
   }
   if($('fotosCheckMsg'))$('fotosCheckMsg').innerHTML='Listo: <strong>'+hechas+' fotos</strong> guardadas.';
@@ -2965,15 +2949,15 @@ async function verificarFotosPublicas(){
   const baseUrl=fotoBase||'uploads'; let ok=0, fails=[];
   for(const pr of list){
     const n=pr.imagenes&&pr.imagenes[0]?baseName(pr.imagenes[0].archivo):'';
-    if(!n){fails.push(pr.nombre+' (sin archivo)');continue}
+    if(!n){fails.push(pr.nombre);continue}
     const nj=n.replace(/\.(png|webp|gif|bmp)$/i,'.jpg'); let good=false;
-    for(const cand of [n,nj]){try{const r=await fetch(baseUrl+'/'+encodeURIComponent(cand),{method:'HEAD',cache:'no-store'}); if(r.ok){good=true;break}}catch(_){}}
-    if(good)ok++; else fails.push(n+' → no encontrada');
+    for(const cand of [nj,n]){try{const r=await fetch(baseUrl+'/'+encodeURIComponent(cand),{method:'HEAD',cache:'no-store'}); if(r.ok){good=true;break}}catch(_){}}
+    if(good)ok++; else fails.push(n);
   }
-  msg.innerHTML=ok===list.length?'<span style="color:#16a34a;font-weight:700">✔ Las fotos SÍ están. Espera a que se quite el Rate limit y abre con Ctrl+F5.</span>':'<span style="color:#dc2626;font-weight:700">✘ Faltan fotos ('+ok+'/'+list.length+').</span><br>'+fails.map(f=>esc(f)).join('<br>');
+  msg.innerHTML=ok===list.length?'<span style="color:#16a34a;font-weight:700">✔ Las fotos SÍ están.</span>':'<span style="color:#dc2626;font-weight:700">✘ Faltan fotos ('+ok+'/'+list.length+').</span><br>'+fails.map(f=>esc(f)).join('<br>');
 }
 function filtrarPublico(){const q=(($('pubQ')&&$('pubQ').value)||'').trim().toLowerCase();const cat=(($('pubCat')&&$('pubCat').value)||'');const fil=(($('pubFil')&&$('pubFil').value)||'');return productosCatalogoCompleto().filter(p=>{if(cat&&(p.categoria||'')!==cat)return false;if(fil&&(p.filtro||'')!==fil)return false;if(!q)return true;return [p.nombre,p.categoria,p.filtro,p.modelo,p.descripcion].join(' ').toLowerCase().includes(q)})}
-function renderPublico(){const grid=$('pubGrid');if(!grid)return;const list=filtrarPublico();if($('pubCnt'))$('pubCnt').textContent=list.length+' prenda'+(list.length===1?'':'s')+' · Catálogo completo Sports Elite';if($('pubEmpty'))$('pubEmpty').hidden=!!list.length;grid.innerHTML='';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.style.cursor='pointer';c.innerHTML=`<div class="pic">${pubImgHtml(p)}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}${p.modelo?' · '+esc(p.modelo):''}</div><div class="pr">${money(p.precio)}</div></div>`;c.onclick=()=>{const f=productos.find(x=>String(x.id)===String(p.id));if(f)openModal(f)};grid.appendChild(c)});const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();const fils=[...new Set(productos.map(p=>p.filtro).filter(Boolean))].sort();if($('pubCat')&&!$('pubCat').dataset.done){$('pubCat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('pubCat').dataset.done='1'}if($('pubFil')&&!$('pubFil').dataset.done){$('pubFil').innerHTML='<option value="">Todos los filtros</option>'+fils.map(x=>`<option>${esc(x)}</option>`).join('');$('pubFil').dataset.done='1'}}
+function renderPublico(){const grid=$('pubGrid');if(!grid)return;const list=filtrarPublico();if($('pubCnt'))$('pubCnt').textContent=list.length+' prenda'+(list.length===1?'':'s')+' · Catálogo completo Sports Elite';if($('pubEmpty'))$('pubEmpty').hidden=!!list.length;grid.innerHTML='';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.style.cursor='pointer';c.innerHTML=`<div class="pic">${src?`<img src="${src}" alt="">`:'Sin foto'}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}${p.modelo?' · '+esc(p.modelo):''}</div><div class="pr">${money(p.precio)}</div></div>`;c.onclick=()=>{const f=productos.find(x=>String(x.id)===String(p.id));if(f)openModal(f)};grid.appendChild(c)});const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();const fils=[...new Set(productos.map(p=>p.filtro).filter(Boolean))].sort();if($('pubCat')&&!$('pubCat').dataset.done){$('pubCat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('pubCat').dataset.done='1'}if($('pubFil')&&!$('pubFil').dataset.done){$('pubFil').innerHTML='<option value="">Todos los filtros</option>'+fils.map(x=>`<option>${esc(x)}</option>`).join('');$('pubFil').dataset.done='1'}}
 function exportProductosJson(){const data={version:2,foto_base:fotoBase,actualizado_en:new Date().toISOString().slice(0,19),productos:productos.map(p=>({...p}))};downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'productos.json');if($('catalogoPubMsg'))$('catalogoPubMsg').textContent='productos.json descargado con '+data.length+' prendas. Reemplázalo en tu repositorio y el mismo enlace mostrará el catálogo actualizado.'}
 (async function boot(){
   if(PUBLIC_MODE){
