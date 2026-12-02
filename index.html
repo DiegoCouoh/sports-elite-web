@@ -158,6 +158,26 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
 .switch .sl:before{content:"";position:absolute;height:22px;width:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
 .switch input:checked+.sl{background:#16a34a}
 .switch input:checked+.sl:before{transform:translateX(20px)}
+
+/* Catálogo público: fácil en teléfono */
+#pubGrid{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+#pubGrid .card{border-radius:14px;overflow:hidden}
+#pubGrid .pic{aspect-ratio:3/4}
+#pubGrid .pic img{width:100%;height:100%;object-fit:cover}
+#pubGrid .bd{padding:10px}
+#pubGrid .nm{font-size:.92rem;line-height:1.25;min-height:2.4em}
+#pubGrid .pr{font-size:1.05rem}
+@media(min-width:700px){#pubGrid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1100px){#pubGrid{grid-template-columns:repeat(4,1fr)!important}}
+.pub-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.pub-modal.on{display:flex}
+.pub-sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.pub-sheet img.hero{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#f3f4f6}
+.pub-talla{display:inline-block;padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;margin:4px 4px 4px 0;font-weight:700;background:#fff;cursor:pointer}
+.pub-talla.on{border-color:#16a34a;background:#dcfce7}
+.pub-qty{display:inline-flex;align-items:center;gap:10px}
+.pub-qty button{width:44px;height:44px;border-radius:12px;font-size:1.3rem;font-weight:800}
+.pub-req{border:2px solid #ef4444!important;background:#fef2f2}
 </style>
 </head>
 <body>
@@ -167,7 +187,16 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
   <button type="button" class="btn btn-g" id="navCartTop">Carrito<span class="badge" id="badgeCart">0</span></button>
   <button type="button" class="btn btn-g" id="btnExportAll">Exportar datos</button>
 </header>
-<div class="scrim" id="scrim"></div>
+<div class="pub-modal" id="pubModal"><div class="pub-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:1.05rem">Elegir prenda</strong><button type="button" class="btn btn-x" id="btnPubClose">✕ Cerrar</button></div>
+      <div id="pubModalBody" style="margin-top:10px"></div>
+      <div style="margin-top:12px"><div class="lbl">Talla *</div><div id="pubModalTallas"></div><div class="muted" id="pubModalStock" style="margin-top:4px"></div></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">Cantidad</span><span class="pub-qty"><button type="button" class="btn btn-x" id="pubQtyMenos">−</button><strong id="pubQtyVal" style="font-size:1.2rem;min-width:30px;text-align:center">1</strong><button type="button" class="btn btn-v" id="pubQtyMas">+</button></span></div>
+      <div style="background:#fef9c3;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:12px;font-size:.88rem">🎟️ <strong>¿Tienes cupón?</strong> Mándame la foto de tu cupón por WhatsApp <strong>antes</strong> de que anotemos tu pedido.</div>
+      <button type="button" class="btn btn-v btn-block" id="btnPubModalAdd" style="margin-top:12px;padding:14px;font-size:1rem">Agregar a mi pedido</button>
+      <div class="muted" id="pubModalMsg" style="margin-top:6px;text-align:center"></div>
+    </div></div>
+    <div class="scrim" id="scrim"></div>
 <div class="wrap">
 <aside class="side" id="side">
   <div class="nav-sec">
@@ -336,7 +365,7 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
   <!-- PEDIDOS -->
   <section class="panel" id="view-pedidos">
     <h2 style="margin:0 0 10px;font-size:1.2rem">Pedidos</h2>
-    <div class="box"><strong>📩 Armar pedido desde WhatsApp</strong><span class="muted">Cuando te llegue un pedido por WhatsApp, cópialo y pégalo aquí. Te armo el pedido en tu base de datos sin que captures a mano.</span>
+    <div class="box"><strong>📩 Armar pedido desde WhatsApp</strong><span class="muted">Cuando te llegue un pedido por WhatsApp, cópialo y pégalo aquí. Te armo el pedido sin capturar a mano.</span>
       <label class="lbl">Pega aquí el mensaje que te mandó el cliente</label><textarea id="waPegado" rows="6" style="width:100%" placeholder="Hola Sports Elite, quiero hacer un pedido:&#10;1. Real Madrid Local · Talla L · x2 · $600&#10;Total: $600"></textarea>
       <div class="cupon-row" style="margin-top:8px"><button type="button" class="btn btn-v" id="btnArmarWa">Armar pedido desde este mensaje</button></div>
       <div class="muted" id="waMsg" style="margin-top:6px"></div></div>
@@ -376,9 +405,11 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
     <div class="cupon-row"><div style="flex:1"><label class="lbl">Categoría</label><select id="pubCat"><option value="">Todas las categorías</option></select></div>
     <div style="flex:1"><label class="lbl">Filtro</label><select id="pubFil"><option value="">Todos los filtros</option></select></div></div>
     <div class="muted" id="pubCnt" style="margin-top:8px"></div></div>
-    <div class="box" id="pubCartBox" style="margin-top:12px"><strong>🛒 Mi pedido / cotización <span id="pubCartCount">(0 prendas)</span></strong><span class="muted">Sin cuenta. Arma tu pedido aquí, ajusta cantidades y tallas, y envíamelo por WhatsApp.</span>
-      <div id="pubCartList" class="muted" style="margin-top:8px">Aún no agregas nada. Toca <strong>Agregar</strong> en una prenda.</div>
-      <div class="cupon-row" style="margin-top:8px"><div style="flex:1"><label class="lbl">Tu nombre (opcional)</label><input type="text" id="pubNombre" placeholder="Ej. Juan"/></div><div style="flex:1"><label class="lbl">Tu WhatsApp (opcional)</label><input type="tel" id="pubTelefono" placeholder="Ej. 998..."/></div></div>
+    <div class="box" id="pubCartBox" style="margin-top:12px"><strong>🛒 Mi pedido <span id="pubCartCount">(0 prendas)</span></strong><span class="muted">Toca una prenda para verla grande, elige tu talla y cantidad, y agrégala. Sin cuenta.</span>
+      <div id="pubCartList" class="muted" style="margin-top:8px">Aún no agregas nada. Toca una prenda para empezar.</div>
+      <div style="background:#fef9c3;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:10px;font-size:.88rem">🎟️ <strong>¿Tienes cupón?</strong> Antes de que anotemos tu pedido, <strong>mándame la foto de tu cupón por WhatsApp</strong>. Así te aplico el descuento antes de anotarlo.</div>
+      <div class="cupon-row" style="margin-top:10px"><div style="flex:1"><label class="lbl">Nombre y apellido *</label><input type="text" id="pubNombre" placeholder="Ej. Juan Pérez" autocomplete="name"/></div><div style="flex:1"><label class="lbl">Número de teléfono *</label><input type="tel" id="pubTelefono" placeholder="Ej. 9981234567" autocomplete="tel"/></div></div>
+      <div class="muted" id="pubReqMsg" style="margin-top:4px">* Nombre y apellido + teléfono son obligatorios para enviar tu pedido.</div>
       <div class="cupon-row" style="margin-top:8px"><strong id="pubCartTotal" style="font-size:1.1rem">Total: $0</strong><button type="button" class="btn btn-v" id="btnPubWhats">Enviar pedido por WhatsApp</button><button type="button" class="btn btn-a" id="btnPubLink">Copiar enlace de mi pedido</button><button type="button" class="btn btn-x" id="btnPubVaciar">Vaciar</button></div>
       <div class="muted" id="pubCartMsg" style="margin-top:6px"></div></div>
     <div class="grid" id="pubGrid"></div><div class="empty" id="pubEmpty" hidden><h2>Sin resultados</h2><p>Prueba otra búsqueda.</p></div>
@@ -2817,6 +2848,10 @@ on('btnPubWhats','click',pubEnviarWhats);
 on('btnPubLink','click',pubCopiarLink);
 on('btnPubVaciar','click',()=>{pubCarrito=[];pubGuardar();renderPubCarrito();});
 on('btnArmarWa','click',armarPedidoDesdeWa);
+on('btnPubClose','click',closePubModal);
+on('btnPubModalAdd','click',()=>{if(!pubModalProd)return;if(!pubModalTalla){if($('pubModalMsg'))$('pubModalMsg').textContent='⚠️ Elige primero tu talla.';return}pubAgregar(pubModalProd.id,pubModalTalla,pubModalQty);closePubModal();document.getElementById('pubCartBox').scrollIntoView({behavior:'smooth'});});
+on('pubQtyMas','click',()=>{pubModalQty=Math.min(99,pubModalQty+1);if($('pubQtyVal'))$('pubQtyVal').textContent=pubModalQty});
+on('pubQtyMenos','click',()=>{pubModalQty=Math.max(1,pubModalQty-1);if($('pubQtyVal'))$('pubQtyVal').textContent=pubModalQty});
 on('btnGuardarCupon','click',()=>{const codigo=normCupon($('cupNuevoCodigo')?$('cupNuevoCodigo').value:'');if(!codigo){if($('cupNuevoMsg'))$('cupNuevoMsg').textContent='Escribe el código del cupón.';return}const tipo=$('cupNuevoTipo')?$('cupNuevoTipo').value:'pesos';const valor=Number($('cupNuevoValor')?$('cupNuevoValor').value:0)||0;if(valor<=0){if($('cupNuevoMsg'))$('cupNuevoMsg').textContent='Pon un valor mayor a 0.';return}registrarCupon(codigo,tipo,valor,$('cupNuevoPara')?$('cupNuevoPara').value.trim():'',$('cupNuevoNota')?$('cupNuevoNota').value.trim():'','activo');if($('cupNuevoMsg'))$('cupNuevoMsg').textContent='Cupón '+codigo+' guardado ('+descCuponTexto(findCuponRegistrado(codigo))+').';['cupNuevoCodigo','cupNuevoPara','cupNuevoNota'].forEach(id=>{if($(id))$(id).value=''});if($('cupNuevoValor'))$('cupNuevoValor').value='0';renderCupones()});
 on('cupBuscar','input',()=>renderCupones());
 on('pubQ','input',()=>renderPublico()); on('pubCat','change',()=>renderPublico()); on('pubFil','change',()=>renderPublico());
@@ -2904,7 +2939,7 @@ on('btnLoadImages','click',()=>loadImagesFromInput());
 function catalogoPublicUrl(){try{const u=new URL(location.href);u.search='?vista=catalogo';u.hash='';return u.href}catch(_){return location.pathname+'?vista=catalogo'}}
 function actualizarCatalogoLink(){const u=catalogoPublicUrl();if($('catalogoLink'))$('catalogoLink').value=u}
 function renderCatalogoPreview(){const box=$('catalogoPreview');if(!box)return;box.innerHTML='';const list=productosCatalogoCompleto().slice(0,12);if(!list.length){box.innerHTML='<div class="empty">Sin productos todavía.</div>';return}const g=document.createElement('div');g.className='grid';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="pic">${src?`<img src="${src}" alt="">`:'Sin foto'}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}</div><div class="pr">${money(p.precio)}</div></div>`;g.appendChild(c)});box.appendChild(g)}
-let pubCarrito=[];
+let pubCarrito=[], pubModalProd=null, pubModalTalla=null, pubModalQty=1;
 function pubGuardar(){try{localStorage.setItem('se_pub_pedido',JSON.stringify(pubCarrito))}catch(_){}}
 function pubCargar(){try{const r=localStorage.getItem('se_pub_pedido'); if(r)pubCarrito=JSON.parse(r)||[]}catch(_){} try{const u=new URL(location.href); const enc=u.searchParams.get('pedido'); if(enc){const arr=JSON.parse(decodeURIComponent(escape(atob(enc)))); if(Array.isArray(arr)&&arr.length)pubCarrito=arr;}}catch(_){}}
 function pubAgregar(id,talla,cant){
@@ -2912,7 +2947,7 @@ function pubAgregar(id,talla,cant){
   const ex=pubCarrito.find(x=>String(x.id)===String(id)&&x.talla===talla);
   if(ex)ex.cant+=cant; else pubCarrito.push({id:pr.id,nombre:pr.nombre,precio:pr.precio,talla,cant});
   pubGuardar(); renderPubCarrito();
-  if($('pubCartMsg'))$('pubCartMsg').textContent='Agregado: '+pr.nombre+' · Talla '+talla;
+  if($('pubCartMsg'))$('pubCartMsg').textContent='Agregado: '+pr.nombre+' · Talla '+talla+' · x'+cant;
 }
 function pubCambiarCant(i,d){ if(!pubCarrito[i])return; pubCarrito[i].cant+=d; if(pubCarrito[i].cant<=0)pubCarrito.splice(i,1); pubGuardar(); renderPubCarrito(); }
 function renderPubCarrito(){
@@ -2920,29 +2955,61 @@ function renderPubCarrito(){
   const total=pubCarrito.reduce((s,x)=>s+x.precio*x.cant,0);
   if($('pubCartCount'))$('pubCartCount').textContent='('+pubCarrito.reduce((s,x)=>s+x.cant,0)+' prendas)';
   if($('pubCartTotal'))$('pubCartTotal').textContent='Total: '+money(total);
-  if(!pubCarrito.length){list.innerHTML='Aún no agregas nada. Toca <strong>Agregar</strong> en una prenda.';return}
+  if(!pubCarrito.length){list.innerHTML='Aún no agregas nada. Toca una prenda para empezar.';return}
   list.innerHTML=pubCarrito.map((x,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e5e7eb"><div style="flex:1"><strong>${esc(x.nombre)}</strong><div class="muted">Talla ${esc(x.talla)} · ${money(x.precio)} c/u</div></div><button type="button" class="btn btn-x pubMenos" data-i="${i}">−</button><strong>${x.cant}</strong><button type="button" class="btn btn-v pubMas" data-i="${i}">+</button><strong style="min-width:80px;text-align:right">${money(x.precio*x.cant)}</strong></div>`).join('');
   list.querySelectorAll('.pubMas').forEach(b=>b.onclick=()=>pubCambiarCant(Number(b.dataset.i),1));
   list.querySelectorAll('.pubMenos').forEach(b=>b.onclick=()=>pubCambiarCant(Number(b.dataset.i),-1));
+}
+function openPubModal(p){
+  pubModalProd=p; pubModalQty=1; pubModalTalla=null;
+  const src=productImageSrc(p);
+  if($('pubModalBody'))$('pubModalBody').innerHTML=`${src?`<img class="hero" src="${src}" alt="">`:'<div class="hero" style="display:flex;align-items:center;justify-content:center">Sin foto</div>'}<h2 style="margin:10px 0 4px">${esc(p.nombre)}</h2><div class="muted">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''} ${p.modelo?'· '+esc(p.modelo):''}</div><div style="font-size:1.35rem;font-weight:800;margin-top:6px">${money(p.precio)} MXN</div>`;
+  const box=$('pubModalTallas'); if(box)box.innerHTML='';
+  const stockList=(p.stock&&p.stock.length?p.stock:[{talla:'S',stock:99},{talla:'M',stock:99},{talla:'L',stock:99},{talla:'XL',stock:99},{talla:'2XL',stock:99},{talla:'3XL',stock:99}]);
+  stockList.forEach(s=>{
+    const b=document.createElement('button'); b.type='button'; b.className='pub-talla'; b.textContent=s.talla;
+    if((s.stock||0)<=0){b.disabled=true;b.textContent=s.talla+' (0)';b.style.opacity='.5'}
+    b.onclick=()=>{box.querySelectorAll('.pub-talla').forEach(x=>x.classList.remove('on'));b.classList.add('on');pubModalTalla=s.talla;if($('pubModalStock'))$('pubModalStock').textContent='Stock disponible: '+(s.stock||0);if($('pubModalMsg'))$('pubModalMsg').textContent='';};
+    box.appendChild(b);
+  });
+  if($('pubQtyVal'))$('pubQtyVal').textContent='1';
+  if($('pubModalMsg'))$('pubModalMsg').textContent='';
+  if($('pubModalStock'))$('pubModalStock').textContent='Elige tu talla';
+  $('pubModal').classList.add('on');
+}
+function closePubModal(){ if($('pubModal'))$('pubModal').classList.remove('on'); }
+function pubValidarDatos(){
+  const nombre=(($('pubNombre')&&$('pubNombre').value)||'').trim();
+  const tel=(($('pubTelefono')&&$('pubTelefono').value)||'').replace(/[^0-9+]/g,'');
+  let err='';
+  if(!nombre||nombre.split(/\s+/).length<2)err='Escribe tu nombre y apellido. Ej. Juan Pérez';
+  else if(tel.replace(/\+/g,'').length<10)err='Escribe tu número de teléfono (10 dígitos).';
+  if($('pubNombre'))$('pubNombre').classList.toggle('pub-req', !nombre||nombre.split(/\s+/).length<2);
+  if($('pubTelefono'))$('pubTelefono').classList.toggle('pub-req', tel.replace(/\+/g,'').length<10);
+  if(err&&$('pubReqMsg')){$('pubReqMsg').textContent='⚠️ '+err;$('pubReqMsg').style.color='#dc2626';}
+  else if($('pubReqMsg')){$('pubReqMsg').textContent='* Nombre y apellido + teléfono son obligatorios para enviar tu pedido.';$('pubReqMsg').style.color='';}
+  return !err;
 }
 function pubTextoPedido(){
   const nombre=(($('pubNombre')&&$('pubNombre').value)||'').trim();
   const tel=(($('pubTelefono')&&$('pubTelefono').value)||'').trim();
   let txt='Hola Sports Elite, quiero hacer un pedido:%0A%0A';
-  if(nombre)txt+='Nombre: '+nombre+'%0A';
-  if(tel)txt+='Mi WhatsApp: '+tel+'%0A';
-  txt+='%0A';
+  txt+='Nombre y apellido: '+nombre+'%0A';
+  txt+='Teléfono: '+tel+'%0A%0A';
   pubCarrito.forEach((x,i)=>{txt+=(i+1)+'. '+x.nombre+' · Talla '+x.talla+' · x'+x.cant+' · '+money(x.precio*x.cant)+'%0A'});
-  txt+='%0A Total: '+money(pubCarrito.reduce((s,x)=>s+x.precio*x.cant,0));
+  txt+='%0A Total: '+money(pubCarrito.reduce((s,x)=>s+x.precio*x.cant,0))+'%0A%0A';
+  txt+='Si tengo cupón, te mando la foto por WhatsApp antes de que anotes mi pedido.';
   return txt;
 }
 function pubEnviarWhats(){
-  if(!pubCarrito.length){alert('Primero agrega al menos una prenda.');return}
+  if(!pubCarrito.length){alert('Primero agrega al menos una prenda. Toca una prenda, elige talla y cantidad.');return}
+  if(!pubValidarDatos()){alert('Falta tu nombre y apellido o tu teléfono. Son obligatorios para enviar tu pedido.');document.getElementById('pubCartBox').scrollIntoView({behavior:'smooth'});return}
   window.open('https://wa.me/529982335568?text='+pubTextoPedido(),'_blank');
-  if($('pubCartMsg'))$('pubCartMsg').textContent='Se abrió WhatsApp con tu pedido listo para enviar. Solo pulsa Enviar ahí.';
+  if($('pubCartMsg'))$('pubCartMsg').textContent='Se abrió WhatsApp con tu pedido listo. Solo pulsa Enviar ahí. Si tienes cupón, manda también la foto de tu cupón.';
 }
 async function pubCopiarLink(){
   if(!pubCarrito.length){alert('Primero agrega al menos una prenda.');return}
+  if(!pubValidarDatos()){alert('Primero escribe tu nombre y apellido y tu teléfono.');return}
   const enc=btoa(unescape(encodeURIComponent(JSON.stringify(pubCarrito))));
   const url=location.origin+location.pathname+'?vista=catalogo&pedido='+enc;
   try{await navigator.clipboard.writeText(url); if($('pubCartMsg'))$('pubCartMsg').textContent='Enlace copiado. Pégalo en WhatsApp y yo abro tu pedido tal cual.';}catch(_){prompt('Copia tu enlace de pedido:',url)}
@@ -2950,7 +3017,7 @@ async function pubCopiarLink(){
 function armarPedidoDesdeWa(){
   const txt=(($('waPegado')&&$('waPegado').value)||'').trim();
   if(!txt){alert('Primero pega el mensaje de WhatsApp.');return}
-  const nombre=(txt.match(/Nombre:\s*(.+)/i)||[])[1]||'';
+  const nombre=(txt.match(/Nombre(?: y apellido)?:\s*(.+)/i)||[])[1]||'';
   const tel=(txt.match(/(?:Mi WhatsApp|WhatsApp|Tel[eé]fono):\s*([+\d\s\-()]+)/i)||[])[1]||'';
   const items=[]; let noEncontrados=[];
   txt.split(/\n/).forEach(line=>{
@@ -2972,7 +3039,7 @@ function armarPedidoDesdeWa(){
 }
 function filtrarPublico(){const q=(($('pubQ')&&$('pubQ').value)||'').trim().toLowerCase();const cat=(($('pubCat')&&$('pubCat').value)||'');const fil=(($('pubFil')&&$('pubFil').value)||'');return productosCatalogoCompleto().filter(p=>{if(cat&&(p.categoria||'')!==cat)return false;if(fil&&(p.filtro||'')!==fil)return false;if(!q)return true;return [p.nombre,p.categoria,p.filtro,p.modelo,p.descripcion].join(' ').toLowerCase().includes(q)})}
 pubCargar();
-function renderPublico(){const grid=$('pubGrid');if(!grid)return;const list=filtrarPublico();if($('pubCnt'))$('pubCnt').textContent=list.length+' prenda'+(list.length===1?'':'s')+' · Catálogo completo Sports Elite';if($('pubEmpty'))$('pubEmpty').hidden=!!list.length;grid.innerHTML='';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.style.cursor='pointer';c.innerHTML=`<div class="pic">${src?`<img loading="lazy" decoding="async" src="${src}" alt="" onerror="this.onerror=null;var s=this.src;if(s.endsWith('.jpg')){this.src=s.slice(0,-4)+'.png'}else{this.style.display='none'}">`:'Sin foto'}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}${p.modelo?' · '+esc(p.modelo):''}</div><div class="pr">${money(p.precio)}</div><div style="margin-top:8px;display:flex;gap:6px;align-items:center"><select class="pubTalla" style="flex:1"><option value="">Talla…</option>${(p.stock||[]).map(s=>`<option>${esc(s.talla)}</option>`).join('')||'<option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>'}</select><button type="button" class="btn btn-v pubAdd" style="padding:6px 10px">Agregar</button></div></div>`;c.querySelector('.pubAdd').onclick=(e)=>{e.stopPropagation();const talla=c.querySelector('.pubTalla').value||'Sin talla';pubAgregar(p.id,talla,1)};c.onclick=()=>{const f=productos.find(x=>String(x.id)===String(p.id));if(f)openModal(f)};grid.appendChild(c)});const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();const fils=[...new Set(productos.map(p=>p.filtro).filter(Boolean))].sort();if($('pubCat')&&!$('pubCat').dataset.done){$('pubCat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('pubCat').dataset.done='1'}renderPubCarrito();if($('pubFil')&&!$('pubFil').dataset.done){$('pubFil').innerHTML='<option value="">Todos los filtros</option>'+fils.map(x=>`<option>${esc(x)}</option>`).join('');$('pubFil').dataset.done='1'}}
+function renderPublico(){const grid=$('pubGrid');if(!grid)return;const list=filtrarPublico();if($('pubCnt'))$('pubCnt').textContent=list.length+' prenda'+(list.length===1?'':'s')+' · Catálogo completo Sports Elite';if($('pubEmpty'))$('pubEmpty').hidden=!!list.length;grid.innerHTML='';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.style.cursor='pointer';c.innerHTML=`<div class="pic">${src?`<img loading="lazy" decoding="async" src="${src}" alt="" onerror="this.onerror=null;var s=this.src;if(s.endsWith('.jpg')){this.src=s.slice(0,-4)+'.png'}else{this.style.display='none'}">`:'Sin foto'}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}${p.modelo?' · '+esc(p.modelo):''}</div><div class="pr">${money(p.precio)}</div><button type="button" class="btn btn-v btn-block pubVer" style="margin-top:8px;padding:10px">Ver prenda · Elegir talla</button></div>`;c.onclick=()=>{openPubModal(p)};grid.appendChild(c)});const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();const fils=[...new Set(productos.map(p=>p.filtro).filter(Boolean))].sort();if($('pubCat')&&!$('pubCat').dataset.done){$('pubCat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('pubCat').dataset.done='1'}renderPubCarrito();if($('pubFil')&&!$('pubFil').dataset.done){$('pubFil').innerHTML='<option value="">Todos los filtros</option>'+fils.map(x=>`<option>${esc(x)}</option>`).join('');$('pubFil').dataset.done='1'}}
 function exportProductosJson(){const data=productos.map(p=>({...p}));downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'productos.json');if($('catalogoPubMsg'))$('catalogoPubMsg').textContent='productos.json descargado con '+data.length+' prendas. Reemplázalo en tu repositorio y el mismo enlace mostrará el catálogo actualizado.'}
 (async function boot(){
   if(PUBLIC_MODE){
