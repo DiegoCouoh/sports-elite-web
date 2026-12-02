@@ -347,7 +347,7 @@ body.public .wrap{display:block}body.public .main{padding:12px}body.public .top 
     <label class="lbl">Enlace único del catálogo</label>
     <div class="cupon-row"><input type="text" id="catalogoLink" readonly style="flex:1;min-width:220px"/><button type="button" class="btn btn-v" id="btnCopiarCatalogo">Copiar enlace</button><button type="button" class="btn btn-a" id="btnAbrirCatalogo">Abrir catálogo</button></div>
     <div class="box" style="margin-top:12px"><strong>¿Cómo se actualiza solo?</strong><span class="muted">El enlace lee siempre <code>productos.json</code> del sitio (sin caché). Cuando agregues una prenda nueva: 1) agrégala en Productos, 2) pulsa <strong>Descargar productos.json actualizado</strong>, 3) reemplaza ese archivo en tu repositorio / hosting (y sube su foto a <code>uploads/</code> con el mismo nombre). Desde ese momento, cualquiera que abra el mismo enlace verá la prenda nueva. No hay que generar un enlace nuevo.</span><br/><button type="button" class="btn btn-v btn-block" id="btnDescargarProductosJson" style="margin-top:8px">Descargar productos.json actualizado</button><div class="muted" id="catalogoPubMsg" style="margin-top:6px"></div></div>
-    <div class="box"><strong>2000 fotos: todo junto, automático, sin 1 por 1, sin ZIP, sin subir 1.90 GB</strong><span class="muted">Tus fotos pesan 1.90 GB en original. Comprimidas pesan unos 200 MB. 1) Elige tu carpeta <code>uploads/</code>, 2) guarda todas comprimidas en una carpeta nueva, 3) en GitHub Desktop un solo Push. El botón viejo de ZIP ya no se usa: intentaba meter 1.90 GB en un solo archivo y el navegador tronaba con “can’t construct the Blob”.</span>
+    <div class="box"><strong>IMPORTANTE: Sube este index.html nuevo a GitHub</strong><span class="muted">El sitio en vivo todavía es el viejo, que solo busca <code>.png</code>. Tus fotos subidas son <code>.jpg</code>, por eso salen rotas. Este index nuevo sí busca <code>.jpg</code> y carga las fotos con <code>loading="lazy"</code> para no pegarle 1300 peticiones de golpe a GitHub Pages y que no te salga “Rate limit exceeded”.</span>
       <label class="lbl">URL base de fotos (opcional, déjala vacía)</label><input type="text" id="fotoBaseInput" placeholder="Vacío = uploads/ de GitHub"/>
       <div class="cupon-row"><button type="button" class="btn btn-v" id="btnGuardarFotoBase">Guardar URL base</button><button type="button" class="btn btn-a" id="btnCargarCarpeta">1) Cargar mi carpeta uploads</button><button type="button" class="btn btn-v" id="btnGuardarTodas">2) Guardar TODAS comprimidas en carpeta nueva (sin ZIP)</button><button type="button" class="btn btn-x" id="btnVerificarFotos">Verificar 5 fotos</button></div>
       <div class="muted" id="fotoBaseMsg" style="margin-top:6px"></div><div class="muted" id="fotosCheckMsg" style="margin-top:6px"></div><div class="muted" id="fotosProgreso" style="margin-top:6px"></div></div>
@@ -2040,11 +2040,7 @@ async function restoreLocal(){
   }catch(e){console.warn(e)}
 }
 
-async function exportZip(){
-  // ANTES: intentaba meter 1.90 GB en un solo ZIP -> el navegador fallaba con "can't construct the Blob".
-  // AHORA: sin ZIP, guarda comprimidas directo en carpeta.
-  await guardarTodasComprimidas();
-}
+async function exportZip(){ await guardarTodasComprimidas(); }
 async function clearFotos(){
   if(!confirm('¿Borrar fotos de este navegador?'))return;
   const names=(await idbGet('image_names'))||[];
@@ -2913,7 +2909,7 @@ function pubImgHtml(p){
   const cands=pubImgCandidates(p);
   if(!cands.length)return '<div class="pub-pic-fallback">'+esc(p.nombre||'Sin foto')+'</div>';
   const first=cands.shift();
-  return `<img src="${first}" alt="${esc(p.nombre||'Sin foto')}" data-cands='${JSON.stringify(cands).replace(/'/g,"&#39;")}' onerror="this.onerror=null;var c=[];try{c=JSON.parse(this.dataset.cands||'[]')}catch(_){} if(c.length){this.dataset.cands=JSON.stringify(c.slice(1));this.src=c[0]}else{this.outerHTML='<div class=\'pub-pic-fallback\'>'+this.alt+'</div>'}">`;
+  return `<img loading="lazy" decoding="async" src="${first}" alt="${esc(p.nombre||'Sin foto')}" data-cands='${JSON.stringify(cands).replace(/'/g,"&#39;")}' onerror="this.onerror=null;var c=[];try{c=JSON.parse(this.dataset.cands||'[]')}catch(_){} if(c.length){this.dataset.cands=JSON.stringify(c.slice(1));this.src=c[0]}else{this.outerHTML='<div class=\'pub-pic-fallback\'>'+this.alt+'</div>'}">`;
 }
 async function comprimirImagen(blob,maxW){
   try{
@@ -2931,40 +2927,31 @@ async function cargarCarpetaUploads(){
   let dir; try{dir=await window.showDirectoryPicker({mode:'read'});}catch(_){return}
   carpetaUploadsHandle=dir;
   let n=0; for await(const [name,handle] of dir.entries()){if(handle.kind==='file'&&/\.(png|jpe?g|webp|gif|bmp)$/i.test(name))n++}
-  if($('fotosCheckMsg'))$('fotosCheckMsg').innerHTML='Carpeta cargada: <strong>'+n+' fotos</strong>. Ahora pulsa <strong>Guardar TODAS comprimidas en carpeta nueva</strong>.';
+  if($('fotosCheckMsg'))$('fotosCheckMsg').innerHTML='Carpeta cargada: <strong>'+n+' fotos</strong>.';
 }
 async function guardarTodasComprimidas(){
-  if(!carpetaUploadsHandle&&!blobs.size){alert('Primero en Catálogo público pulsa "Cargar mi carpeta uploads", o en Datos / Fotos carga tu carpeta.');return}
+  if(!carpetaUploadsHandle&&!blobs.size){alert('Primero en Catálogo público pulsa "Cargar mi carpeta uploads".');return}
   if(!window.showDirectoryPicker){alert('Abre esta página en Chrome o Edge en computadora.');return}
   let destino; try{destino=await window.showDirectoryPicker({mode:'readwrite'});}catch(_){return}
   let archivos=[];
   if(carpetaUploadsHandle){for await(const [name,handle] of carpetaUploadsHandle.entries()){if(handle.kind==='file'&&/\.(png|jpe?g|webp|gif|bmp)$/i.test(name))archivos.push({name,handle})}}
-  else{
-    const vistos=new Set();
-    for(const [k,v] of blobs){const n=baseName(k); if(n&&!vistos.has(n.toLowerCase())){vistos.add(n.toLowerCase()); archivos.push({name:n,blob:v})}}
-  }
+  else{const vistos=new Set(); for(const [k,v] of blobs){const n=baseName(k); if(n&&!vistos.has(n.toLowerCase())){vistos.add(n.toLowerCase()); archivos.push({name:n,blob:v})}}}
   if(!archivos.length){alert('No hay fotos para comprimir.');return}
-  if(!confirm('Se van a comprimir '+archivos.length+' fotos y guardar en la carpeta que elegiste. Puede tardar 10-20 minutos. ¿Continuar?'))return;
-  let hechas=0, errores=0, bytesAntes=0, bytesDespues=0;
+  if(!confirm('Se van a comprimir '+archivos.length+' fotos. ¿Continuar?'))return;
+  let hechas=0, errores=0;
   for(const a of archivos){
     try{
       const file=a.handle?await a.handle.getFile():a.blob;
       if(!(file instanceof Blob))throw new Error('Archivo no válido');
-      bytesAntes+=file.size;
       const comp=await comprimirImagen(file,1000);
-      bytesDespues+=comp.size;
       const nombre=a.name.replace(/\.(png|webp|gif|bmp|jpeg)$/i,'.jpg');
       const fh=await destino.getFileHandle(nombre,{create:true});
       const w=await fh.createWritable(); await w.write(comp); await w.close();
       hechas++;
     }catch(e){errores++}
-    if(hechas%25===0||hechas===archivos.length){
-      if($('fotosProgreso'))$('fotosProgreso').innerHTML='Comprimiendo… <strong>'+hechas+'/'+archivos.length+'</strong> · de '+(bytesAntes/1048576).toFixed(0)+' MB van '+(bytesDespues/1048576).toFixed(0)+' MB'+(errores?' · '+errores+' errores':'');
-      setStatus('Comprimiendo fotos… '+hechas+'/'+archivos.length,'ok');
-    }
     if(hechas%50===0)await new Promise(r=>setTimeout(r,0));
   }
-  if($('fotosCheckMsg'))$('fotosCheckMsg').innerHTML='Listo: <strong>'+hechas+' fotos</strong>, de '+(bytesAntes/1048576).toFixed(0)+' MB a <strong>'+(bytesDespues/1048576).toFixed(0)+' MB</strong>. Esa carpeta nueva es la que copias a tu repo en GitHub Desktop con el nombre <code>uploads</code> y haces un solo Push. Después descarga <strong>productos.json actualizado</strong>.';
+  if($('fotosCheckMsg'))$('fotosCheckMsg').innerHTML='Listo: <strong>'+hechas+' fotos</strong> guardadas.';
 }
 function guardarFotoBase(){
   const v=(($('fotoBaseInput')&&$('fotoBaseInput').value)||'').trim().replace(/\/$/,'');
@@ -2983,7 +2970,7 @@ async function verificarFotosPublicas(){
     for(const cand of [n,nj]){try{const r=await fetch(baseUrl+'/'+encodeURIComponent(cand),{method:'HEAD',cache:'no-store'}); if(r.ok){good=true;break}}catch(_){}}
     if(good)ok++; else fails.push(n+' → no encontrada');
   }
-  msg.innerHTML=ok===list.length?'<span style="color:#16a34a;font-weight:700">✔ Las fotos SÍ están. Si aún no se ven, abre el enlace con Ctrl+F5.</span>':'<span style="color:#dc2626;font-weight:700">✘ Faltan fotos ('+ok+'/'+list.length+').</span><br>'+fails.map(f=>esc(f)).join('<br>');
+  msg.innerHTML=ok===list.length?'<span style="color:#16a34a;font-weight:700">✔ Las fotos SÍ están. Espera a que se quite el Rate limit y abre con Ctrl+F5.</span>':'<span style="color:#dc2626;font-weight:700">✘ Faltan fotos ('+ok+'/'+list.length+').</span><br>'+fails.map(f=>esc(f)).join('<br>');
 }
 function filtrarPublico(){const q=(($('pubQ')&&$('pubQ').value)||'').trim().toLowerCase();const cat=(($('pubCat')&&$('pubCat').value)||'');const fil=(($('pubFil')&&$('pubFil').value)||'');return productosCatalogoCompleto().filter(p=>{if(cat&&(p.categoria||'')!==cat)return false;if(fil&&(p.filtro||'')!==fil)return false;if(!q)return true;return [p.nombre,p.categoria,p.filtro,p.modelo,p.descripcion].join(' ').toLowerCase().includes(q)})}
 function renderPublico(){const grid=$('pubGrid');if(!grid)return;const list=filtrarPublico();if($('pubCnt'))$('pubCnt').textContent=list.length+' prenda'+(list.length===1?'':'s')+' · Catálogo completo Sports Elite';if($('pubEmpty'))$('pubEmpty').hidden=!!list.length;grid.innerHTML='';list.forEach(p=>{const src=productImageSrc(p);const c=document.createElement('div');c.className='card';c.style.cursor='pointer';c.innerHTML=`<div class="pic">${pubImgHtml(p)}</div><div class="bd"><div class="nm">${esc(p.nombre)}</div><div class="mt">${esc(p.categoria||'')} ${p.filtro?'· '+esc(p.filtro):''}${p.modelo?' · '+esc(p.modelo):''}</div><div class="pr">${money(p.precio)}</div></div>`;c.onclick=()=>{const f=productos.find(x=>String(x.id)===String(p.id));if(f)openModal(f)};grid.appendChild(c)});const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();const fils=[...new Set(productos.map(p=>p.filtro).filter(Boolean))].sort();if($('pubCat')&&!$('pubCat').dataset.done){$('pubCat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('pubCat').dataset.done='1'}if($('pubFil')&&!$('pubFil').dataset.done){$('pubFil').innerHTML='<option value="">Todos los filtros</option>'+fils.map(x=>`<option>${esc(x)}</option>`).join('');$('pubFil').dataset.done='1'}}
