@@ -1,7 +1,7 @@
-# No subir fotos pesadas ni caches
+# Solo subir fotos comprimidas .jpg, no las originales pesadas
 uploads/*
+!uploads/*.jpg
 !uploads/.gitkeep
-uploads/thumbs/
 __pycache__/
 *.pyc
 error_inicio.log
