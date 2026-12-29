@@ -1,5 +1,898 @@
 [
   {
+    "id": 1348,
+    "nombre": "Arsenal Local 27/28",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "Europeos",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569145706_1348_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1347,
+    "nombre": "Atlante Charly Edition 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569118265_1347_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1346,
+    "nombre": "Atlas Charly Edition 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569097639_1346_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1345,
+    "nombre": "Barcelona Official Jersey Club",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Europeos",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569078257_1345_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1344,
+    "nombre": "Chivas Verde 26/27 Manga Larga",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Manga Larga",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569060055_1344_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1343,
+    "nombre": "Chivas Verde 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569037705_1343_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1342,
+    "nombre": "Inter Miami GTA VI Edition",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798569013594_1342_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1341,
+    "nombre": "León Charly Edition 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568997256_1341_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1340,
+    "nombre": "Paris Saint-Germain Local 27/28",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "Europeos",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568976787_1340_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1339,
+    "nombre": "Paris Saint-Germain Visita 27/28",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "Europeos",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568957527_1339_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1338,
+    "nombre": "Real Madrid Originals 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "Europeos",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568936359_1338_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1337,
+    "nombre": "Santos Laguna Charly Edition 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568913154_1337_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1336,
+    "nombre": "Sudadera Vice City Edition Azul Marino",
+    "categoria": "Sudaderas",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 1000,
+    "filtro": "",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568887551_1336_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1335,
+    "nombre": "Sudadera Vice City Edition Blanca",
+    "categoria": "Sudaderas",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 1000,
+    "filtro": "",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568857005_1335_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1334,
+    "nombre": "Sudadera Vice City Edition Negra",
+    "categoria": "Sudaderas",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 1000,
+    "filtro": "",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 165
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568829718_1334_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1333,
+    "nombre": "Sudadera Vice City Edition Vino",
+    "categoria": "Sudaderas",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 1000,
+    "filtro": "",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568807421_1333_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1332,
+    "nombre": "Toluca Local 26/27 Manga Larga",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 450,
+    "filtro": "Manga Larga",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568767795_1332_0.png"
+      }
+    ]
+  },
+  {
+    "id": 1331,
+    "nombre": "Toluca Local 26/27",
+    "categoria": "Camiseta",
+    "modelo": "",
+    "descripcion": "",
+    "precio": 400,
+    "filtro": "Liga MX",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 15
+      },
+      {
+        "talla": "M",
+        "stock": 15
+      },
+      {
+        "talla": "L",
+        "stock": 15
+      },
+      {
+        "talla": "XL",
+        "stock": 15
+      },
+      {
+        "talla": "XXL",
+        "stock": 15
+      },
+      {
+        "talla": "3XL",
+        "stock": 15
+      },
+      {
+        "talla": "4XL",
+        "stock": 15
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1798568744933_1331_0.png"
+      }
+    ]
+  },
+  {
+    "id": "mystery",
+    "nombre": "Mystery Shirt",
+    "categoria": "Mystery Shirt",
+    "modelo": "",
+    "descripcion": "Playera sorpresa al azar. Ideal para regalo e intercambio. Al agregar al carrito se asigna una camiseta aleatoria de: Europeos, Ed Especial, Liga MX, Manga Larga, Retro o Selección (mín. 40% Retro). Precio fijo $550. 20% de descuento al comprar 5 o más unidades Mystery.",
+    "precio": 550,
+    "filtro": "Mystery",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 999
+      },
+      {
+        "talla": "M",
+        "stock": 999
+      },
+      {
+        "talla": "L",
+        "stock": 999
+      },
+      {
+        "talla": "XL",
+        "stock": 999
+      },
+      {
+        "talla": "XXL",
+        "stock": 999
+      },
+      {
+        "talla": "3XL",
+        "stock": 999
+      },
+      {
+        "talla": "4XL",
+        "stock": 999
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1792420497676_mystery_0.jfif"
+      }
+    ]
+  },
+  {
     "id": 1330,
     "nombre": "Tottenham Concept 25/26",
     "categoria": "Camiseta",
@@ -983,53 +1876,6 @@
       {
         "orden": 0,
         "archivo": "1797373034226_1310_0.png"
-      }
-    ]
-  },
-  {
-    "id": "mystery",
-    "nombre": "Mystery Shirt",
-    "categoria": "Mystery Shirt",
-    "modelo": "",
-    "descripcion": "Playera sorpresa al azar. Ideal para regalo e intercambio. Al agregar al carrito se asigna una camiseta aleatoria de: Europeos, Ed Especial, Liga MX, Manga Larga, Retro o Selección (mín. 40% Retro). Precio fijo $550. 20% de descuento al comprar 5 o más unidades Mystery.",
-    "precio": 550,
-    "filtro": "Mystery",
-    "version_jugador": 0,
-    "activo": 1,
-    "stock": [
-      {
-        "talla": "S",
-        "stock": 999
-      },
-      {
-        "talla": "M",
-        "stock": 999
-      },
-      {
-        "talla": "L",
-        "stock": 999
-      },
-      {
-        "talla": "XL",
-        "stock": 999
-      },
-      {
-        "talla": "XXL",
-        "stock": 999
-      },
-      {
-        "talla": "3XL",
-        "stock": 999
-      },
-      {
-        "talla": "4XL",
-        "stock": 999
-      }
-    ],
-    "imagenes": [
-      {
-        "orden": 0,
-        "archivo": "1792420497676_mystery_0.jfif"
       }
     ]
   },
