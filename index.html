@@ -1797,7 +1797,7 @@ function setView(name){
 async function fetchRepoJson(){
   for(const u of ['productos.json','./productos.json']){
     try{
-      const res=await fetch(u,{cache:'no-store'});
+      const res=await fetch(u+'?v='+Date.now(),{cache:'no-store'});
       if(!res.ok)continue;
       applyProductos(await res.json(),true);
       return true;
@@ -2998,6 +2998,7 @@ on('btnLoadImages','click',()=>loadImagesFromInput());
   fillFilters();
   renderProductos();
   renderDashboard();
+  if(new URLSearchParams(location.search).get('vista')==='catalogo'){document.body.classList.add('modo-publico');setView('publico');}
   updateBadges();
   if(cuponAplicado&&cuponAplicado.codigo){
     if($('cuponCodigo'))$('cuponCodigo').value=cuponAplicado.codigo;
