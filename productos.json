@@ -1,5 +1,52 @@
 [
   {
+    "id": "mystery",
+    "nombre": "Mystery Shirt",
+    "categoria": "Mystery Shirt",
+    "modelo": "",
+    "descripcion": "Playera sorpresa al azar. Ideal para regalo e intercambio. Al agregar al carrito se asigna una camiseta aleatoria de: Europeos, Ed Especial, Liga MX, Manga Larga, Retro o Selección (mín. 40% Retro). Precio fijo $550. 20% de descuento al comprar 5 o más unidades Mystery.",
+    "precio": 550,
+    "filtro": "Mystery",
+    "version_jugador": 0,
+    "activo": 1,
+    "stock": [
+      {
+        "talla": "S",
+        "stock": 999
+      },
+      {
+        "talla": "M",
+        "stock": 999
+      },
+      {
+        "talla": "L",
+        "stock": 999
+      },
+      {
+        "talla": "XL",
+        "stock": 999
+      },
+      {
+        "talla": "XXL",
+        "stock": 999
+      },
+      {
+        "talla": "3XL",
+        "stock": 999
+      },
+      {
+        "talla": "4XL",
+        "stock": 999
+      }
+    ],
+    "imagenes": [
+      {
+        "orden": 0,
+        "archivo": "1792420497676_mystery_0.jfif"
+      }
+    ]
+  },
+  {
     "id": 1350,
     "nombre": "New York Giants NFL #18 J.J. McCarthy Game Ehite Edition",
     "categoria": "Camiseta",
@@ -90,53 +137,6 @@
       {
         "orden": 0,
         "archivo": "1798652585092_1349_0.png"
-      }
-    ]
-  },
-  {
-    "id": "mystery",
-    "nombre": "Mystery Shirt",
-    "categoria": "Mystery Shirt",
-    "modelo": "",
-    "descripcion": "Playera sorpresa al azar. Ideal para regalo e intercambio. Al agregar al carrito se asigna una camiseta aleatoria de: Europeos, Ed Especial, Liga MX, Manga Larga, Retro o Selección (mín. 40% Retro). Precio fijo $550. 20% de descuento al comprar 5 o más unidades Mystery.",
-    "precio": 550,
-    "filtro": "Mystery",
-    "version_jugador": 0,
-    "activo": 1,
-    "stock": [
-      {
-        "talla": "S",
-        "stock": 999
-      },
-      {
-        "talla": "M",
-        "stock": 999
-      },
-      {
-        "talla": "L",
-        "stock": 999
-      },
-      {
-        "talla": "XL",
-        "stock": 999
-      },
-      {
-        "talla": "XXL",
-        "stock": 999
-      },
-      {
-        "talla": "3XL",
-        "stock": 999
-      },
-      {
-        "talla": "4XL",
-        "stock": 999
-      }
-    ],
-    "imagenes": [
-      {
-        "orden": 0,
-        "archivo": "1792420497676_mystery_0.jfif"
       }
     ]
   },
