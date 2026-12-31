@@ -165,6 +165,7 @@ textarea{min-height:64px;resize:vertical}
 .pub-talla{padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;margin:4px;font-weight:700;background:#fff;cursor:pointer}
 .pub-talla.on{border-color:#16a34a;background:#dcfce7}.pub-req{border:2px solid #ef4444!important;background:#fef2f2}
 body.modo-publico .side{display:none!important}
+body.modo-publico .admin-only{display:none!important}
 </style>
 </head>
 <body>
@@ -356,7 +357,7 @@ body.modo-publico .side{display:none!important}
   <section class="panel" id="view-publico">
 <h2 style="margin:0 0 6px;font-size:1.25rem">🌐 Catálogo completo</h2>
 <p class="muted">Este es el que ve la gente. Comparte siempre este mismo enlace:</p>
-<div class="box"><strong>Enlace para la gente</strong><span class="muted" id="pubLinkTxt" style="word-break:break-all"></span>
+<div class="box admin-only"><strong>Enlace para la gente</strong><span class="muted" id="pubLinkTxt" style="word-break:break-all"></span>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-v" id="btnCopiarCatalogo">Copiar enlace del catálogo</button><button type="button" class="btn btn-a" id="btnDescargarProductosJson">Descargar productos.json actualizado</button></div>
 <div class="muted" id="pubLinkMsg" style="margin-top:6px"></div></div>
 <div class="box"><label class="lbl">Buscar prenda</label><input type="search" id="pubQ" placeholder="Ej. Real Madrid, Liga MX, Retro…" style="width:100%"/>
@@ -403,6 +404,7 @@ body.modo-publico .side{display:none!important}
       <label class="lbl" style="margin-top:8px">Restaurar respaldo de pedidos (se suma, nunca borra los que ya tienes)</label>
       <input type="file" id="fileRespaldoPedidos" accept=".json,application/json"/>
       <div class="muted" id="respaldoMsg" style="margin-top:6px"></div></div>
+    <button type="button" class="btn btn-v btn-block" id="btnDescargarProductosJson2">⬇️ Descargar productos.json actualizado</button>
     <button type="button" class="btn btn-a btn-block" id="btnExportAll2">Exportar datos.json</button>
     <button type="button" class="btn btn-x btn-block" id="btnExportZip">Exportar fotos (ZIP)</button>
     <button type="button" class="btn btn-r btn-block" id="btnClearFotos">Borrar fotos locales</button>
@@ -751,7 +753,7 @@ function fillFilters(){
 function filtered(){
   const q=($('q').value||'').trim().toLowerCase();
   const cat=$('cat').value,fil=$('fil').value;
-  const list=productos.filter(p=>{
+  const list=[...productos].reverse().filter(p=>{
     if(cat&&p.categoria!==cat)return false;
     if(fil&&p.filtro!==fil)return false;
     if(q){
@@ -2922,6 +2924,7 @@ on('btnExpSoloImg','click',exportSoloImagenes);
 on('btnExportAll','click',exportDatos);
 on('btnExportAll2','click',exportDatos);
 on('btnDescargarProductosJson','click',exportProductosJson);
+on('btnDescargarProductosJson2','click',exportProductosJson);
 on('btnCopiarCatalogo','click',async()=>{try{await navigator.clipboard.writeText(pubLink());$('pubLinkMsg').textContent='Enlace copiado: '+pubLink()}catch(_){prompt('Copia el enlace del catálogo:',pubLink())}});
 on('pubQ','input',()=>{pubLimit=200;filtrarPublico()});on('pubCat','change',()=>{pubLimit=200;filtrarPublico()});on('pubFil','change',()=>{pubLimit=200;filtrarPublico()});
 on('btnPubMas','click',()=>{pubLimit+=200;filtrarPublico()});
